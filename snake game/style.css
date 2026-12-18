@@ -1,0 +1,55 @@
+
+:root {
+  --bg: #120d21;
+  --panel: #1e1636;
+  --grid: #2b204d;
+  --snake: #22d3ee;
+  --head: #a5f3fc;
+  --food: #facc15;
+  --text: #f5f3ff;
+}
+
+body {
+  background: radial-gradient(circle at top, #172038 0%, #0b0f19 100%);
+  color: var(--text);
+}
+
+.infos {
+  background-color: rgba(19, 26, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.grid {
+  background-color: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+canvas {
+  background: var(--bg);
+  border: 2px solid rgba(56, 189, 248, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 0 24px rgba(0, 208, 132, 0.12);
+}
+
+#start-button,
+#restart-button {
+  background: linear-gradient(135deg, #00d084 0%, #059669 100%);
+  color: #052e16;
+  font-weight: 700;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 208, 132, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#start-button:hover,
+#restart-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 208, 132, 0.45);
+}

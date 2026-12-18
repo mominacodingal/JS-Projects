@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor</title>
+    <link rel="stylesheet" href="theme.css">
+    <link rel="icons" href="//cdn.jsdelivr.net/npm/remixicon@4.9.1/icons/Media/image-fill.svg">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <main>
+        <section>
+            <div class="buttons">
+                <label for="myfile">Select File:</label>
+                 <input type="file" id="fileInput" accept="image/*" />
+                
+                <button id="download">Download</button>
+                <Button id="delete">Delete</Button>
+            </div>
+
+            <div class="img">
+               
+                <img id="preview" src="#" alt="Image Preview" style="display:none; width: 1000px; height: 600px; background-color: var(--bg-color);" />
+
+            </div>
+ 
+            <div class="filters"></div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>

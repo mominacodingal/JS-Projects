@@ -1,0 +1,37 @@
+:root {
+    /* Color Variables */
+    --primary-color: #212321;
+    --secondary-color: #f0f0f0;
+    --active-color: #31893d;
+    --tertiary-color: #312d2d;
+
+    /*text color variables*/
+    --primary-text-color: #f0f0f0;
+    --secondary-text-color: #333;
+
+
+    /*padding variables*/
+    --padding-xs: 10px;
+    --padding-sm: 20px;
+    --padding-md: 30px;
+    --padding-lg: 40px;
+
+    /*margin variables*/
+    --margin-xs: 10px;
+    --margin-sm: 20px;
+    --margin-md: 30px;
+    --margin-lg: 40px;
+
+    /*gutter variables*/
+    --gutter-xs: 10px;
+    --gutter-sm: 20px;
+    --gutter-md: 30px;
+    --gutter-lg: 40px;
+
+    /*font size variables*/
+    --font-size-xs: 12px;
+    --font-size-sm: 14px;
+    --font-size-md: 16px;
+    --font-size-lg: 18px;
+
+}

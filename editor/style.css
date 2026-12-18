@@ -1,0 +1,176 @@
+:root {
+  --bg-color: #0f172a;
+  --muted: #1e293b;
+  --surface: #273549;
+  --border: rgba(148, 163, 184, 0.2);
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+main section {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Put image canvas and filters sidebar side-by-side cleanly */
+main section {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  grid-template-areas:
+    "buttons buttons"
+    "img filters";
+  gap: 20px;
+  align-items: start;
+}
+
+.buttons {
+  grid-area: buttons;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.img {
+  grid-area: img;
+  min-height: 600px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-color);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#preview {
+  max-width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+}
+
+/* Sidebar filter panel */
+.filters {
+  grid-area: filters;
+  width: 400px;
+  height: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* Preset buttons bar */
+.filters .preset-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 0 !important;
+}
+
+.filters .preset-bar button {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.filters .preset-bar button:hover {
+  border-color: var(--accent);
+}
+
+.filters .preset-bar button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #082f49;
+  font-weight: 600;
+  outline: none !important;
+}
+
+/* Sliders stack */
+.filters .sliders-grid {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filters .filter-control {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.filters .filter-control label {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.filters .filter-control span {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom range slider */
+.filters input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+  outline: none;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+.filters input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--muted);
+  cursor: pointer;
+}
+
+.filters input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--muted);
+  cursor: pointer;
+}
+
+/* Stack on smaller viewports */
+@media (max-width: 1100px) {
+  main section {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "buttons"
+      "img"
+      "filters";
+  }
+
+  .filters {
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+  }
+}

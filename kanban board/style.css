@@ -1,0 +1,290 @@
+/* Base & cream background */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+main,
+.kanban-board {
+  margin: 0;
+  background-color: #fdf6e7; /* cream */
+}
+
+.kanban-board {
+  min-height: 100vh;
+  padding: clamp(12px, 3vw, 28px);
+}
+
+/* Add New Task button */
+.add-new-task {
+  padding: 10px 16px;
+  border: 1.5px solid #1e293b;
+  border-radius: 8px;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.add-new-task:hover {
+  background-color: #16a34a; /* green */
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.add-new-task:active {
+  transform: scale(0.97);
+}
+
+/* Kanban columns layout */
+.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: clamp(12px, 2.5vw, 24px);
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+.column {
+  min-width: 0;
+  min-height: clamp(460px, 72vh, 820px);
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  padding: clamp(10px, 2vw, 18px);
+  background-color: #f8fafc;
+}
+
+.column.is-drop-target {
+  outline: 2px dashed #2563eb;
+  outline-offset: -4px;
+}
+
+.column > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  padding: 12px;
+  min-height: 100%;
+}
+
+.column > div > h2 {
+  margin-top: 0;
+}
+
+.column > div > p:empty {
+  display: none;
+}
+
+/* Status column colors */
+.column .to-do {
+  background-color: #fbcfe8; /* pink */
+}
+
+.column .in-progress {
+  background-color: #fde68a; /* orangeish-yellow */
+}
+
+.column .done {
+  background-color: #dcfce7; /* light green */
+}
+
+/* Separate task card div created from modal inputs */
+.task-card {
+  border: 1.5px solid #334155;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  cursor: grab;
+  touch-action: none;
+}
+
+.task-card.is-dragging {
+  cursor: grabbing;
+  opacity: 0.35;
+}
+
+.task-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  color: #0f172a;
+}
+
+.task-card p {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  color: #334155;
+  white-space: pre-wrap;
+}
+
+.task-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: min(92vw, 480px);
+  background-color: #ffffff;
+  border: 2px solid #1e293b;
+  border-radius: 10px;
+  padding: clamp(14px, 3vw, 22px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  z-index: 1000;
+  cursor: grab;
+  touch-action: none;
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.modal.is-dragging {
+  transition: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.modal > .heading,
+.modal > .description {
+  border: 1.5px solid #475569;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  outline: none;
+  cursor: text;
+}
+
+.modal > .heading {
+  padding: 10px 12px;
+  min-height: 44px;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.modal > .description {
+  padding: 12px;
+  min-height: 120px;
+  font-size: clamp(0.9rem, 1.6vw, 0.98rem);
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.modal > .heading:focus,
+.modal > .description:focus {
+  border-color: #2563eb;
+  background-color: #ffffff;
+}
+
+.modal > .heading:empty::before,
+.modal > .description:empty::before {
+  content: attr(data-placeholder);
+  color: #64748b;
+  opacity: 0.75;
+  font-weight: 400;
+  pointer-events: none;
+}
+
+/* Modal action controls */
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  cursor: default;
+}
+
+.task-status {
+  flex: 1 1 120px;
+  padding: 9px 10px;
+  border: 1.5px solid #475569;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  color: #0f172a;
+  font-size: 0.95rem;
+}
+
+.add-task-submit,
+.status-progress-btn,
+.status-done-btn,
+.delete-task-btn {
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.add-task-submit {
+  padding: 9px 16px;
+  background-color: #2563eb;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.add-task-submit:hover {
+  background-color: #1d4ed8;
+}
+
+.status-progress-btn {
+  padding: 8px 12px;
+  background-color: #fef3c7;
+  border-color: #d97706;
+  color: #92400e;
+}
+
+.status-progress-btn:hover {
+  background-color: #fde68a;
+}
+
+.status-done-btn {
+  padding: 8px 12px;
+  background-color: #dcfce7;
+  border-color: #16a34a;
+  color: #166534;
+}
+
+.status-done-btn:hover {
+  background-color: #bbf7d0;
+}
+
+.delete-task-btn {
+  padding: 8px 12px;
+  background-color: #fee2e2;
+  border-color: #dc2626;
+  color: #991b1b;
+}
+
+.delete-task-btn:hover {
+  background-color: #fecaca;
+}
+
+.add-task-submit:active,
+.status-progress-btn:active,
+.status-done-btn:active,
+.delete-task-btn:active {
+  transform: scale(0.97);
+}
